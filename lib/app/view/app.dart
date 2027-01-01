@@ -5,11 +5,11 @@
 // license that can be found in the LICENSE file or at
 // https://opensource.org/licenses/MIT.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:template/app/router/app_router.dart';
 import 'package:template/core/extensions/context_extensions.dart';
 import 'package:template/core/utils/constants.dart';
@@ -17,17 +17,27 @@ import 'package:template/injector.dart';
 import 'package:template/l10n/arb/app_localizations.dart';
 import 'package:template/shared/flash/presentation/blocs/cubit/flash_cubit.dart';
 
-class App extends StatelessWidget {
+class App extends StatefulWidget {
   const App({super.key});
+
+  @override
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
+  // Built once: a router created in build() would lose the navigation stack.
+  late final GoRouter _router = router();
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      providers: [
-        BlocProvider(
-          create: (context) => getIt<FlashCubit>(),
-        ),
-      ],
+      providers: [BlocProvider(create: (context) => getIt<FlashCubit>())],
       child: MultiBlocListener(
         listeners: [
           BlocListener<FlashCubit, FlashState>(
@@ -36,9 +46,7 @@ class App extends StatelessWidget {
                 case FlashDisappeared():
                   break;
                 case FlashAppeared():
-                  context.showSnackbar(
-                    message: state.message,
-                  );
+                  context.showSnackbar(message: state.message);
               }
             },
           ),
@@ -57,11 +65,11 @@ class App extends StatelessWidget {
                 GlobalMaterialLocalizations.delegate,
               ],
               supportedLocales: AppLocalizations.supportedLocales,
-              routerConfig: router(),
+              routerConfig: _router,
               builder: (context, widget) {
-                return MediaQuery(
-                  data: MediaQuery.of(context)
-                      .copyWith(textScaler: TextScaler.noScaling),
+                // Follow the system text size, up to what the layouts support.
+                return MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.6,
                   child: widget!,
                 );
               },

@@ -317,6 +317,20 @@ Add the translated strings to each `.arb` file:
 }
 ```
 
+## Upgrading to Flutter 3.50
+
+The template targets Flutter 3.50 (Dart 3.12 or later). Projects created from an older version need these changes:
+
+- **Material:** import `package:material_ui/material_ui.dart` instead of `package:flutter/material.dart`, which is deprecated.
+- **Dependencies:** `bloc` 9, `injectable` 3, `go_router` 18 and `very_good_analysis` 11. URLs are case sensitive since `go_router` 15.
+- **Android:** the Gradle files are now Kotlin scripts (`*.gradle.kts`), with Gradle 9.5 and Android Gradle Plugin 9.3. `minifyEnabled` and `multidex` are gone.
+- **Release signing:** without a release key, the release build is unsigned. The environment variables and `android/key.properties` work as before.
+- **Text size:** the app follows the system text size, up to 1.6x.
+
+The migration guide below describes an earlier upgrade.
+
+---
+
 ## Migration Guide
 
 This section provides an overview of the breaking changes and steps needed to migrate from the previous version of this template to the latest release.

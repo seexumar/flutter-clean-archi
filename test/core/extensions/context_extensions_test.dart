@@ -1,8 +1,8 @@
 // Import the necessary packages
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:template/core/extensions/context_extensions.dart';
 import 'package:template/shared/flash/presentation/blocs/cubit/flash_cubit.dart';
@@ -21,13 +21,15 @@ void main() {
     mockFlashCubit = MockFlashCubit();
     // Register the fallback values for the mocktail library
     registerFallbackValue(const FlashState.disappeared());
-    when(() => mockFlashCubit.displayFlash('Hello'))
-        .thenAnswer((invocation) async {});
+    when(
+      () => mockFlashCubit.displayFlash('Hello'),
+    ).thenAnswer((invocation) async {});
   });
 
   // Test the displayFlash method
-  testWidgets('displayFlash should call displayFlash on the cubit',
-      (tester) async {
+  testWidgets('displayFlash should call displayFlash on the cubit', (
+    tester,
+  ) async {
     // Arrange: create a test widget that uses the extension method
     final testWidget = MaterialApp(
       home: BlocProvider<FlashCubit>(

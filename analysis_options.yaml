@@ -1,4 +1,4 @@
-include: package:very_good_analysis/analysis_options.5.1.0.yaml
+include: package:very_good_analysis/analysis_options.yaml
 linter:
   rules:
     public_member_api_docs: false
@@ -8,6 +8,7 @@ analyzer:
     - "**/*.freezed.dart"
     - "**/*.gen.dart"
     - "**/*.config.dart"
+    - lib/l10n/arb/app_localizations*.dart
     - lib/firebase_options.dart
     - lib/firebase_options_dev.dart
     - lib/firebase_options_stg.dart

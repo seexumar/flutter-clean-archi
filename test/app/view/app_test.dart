@@ -5,9 +5,9 @@
 // license that can be found in the LICENSE file or at
 // https://opensource.org/licenses/MIT.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/helpers.dart';
@@ -21,11 +21,7 @@ void main() {
   setUp(() => GoogleFonts.config.allowRuntimeFetching = false);
   group('App', () {
     testWidgets('renders CounterPage', (tester) async {
-      await tester.pumpAppRouter(
-        '/',
-        (child) => child,
-        isConnected: false,
-      );
+      await tester.pumpAppRouter('/', (child) => child, isConnected: false);
       expect(find.byType(MaterialApp, skipOffstage: false), findsOneWidget);
     });
   });

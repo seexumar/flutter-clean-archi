@@ -1,10 +1,8 @@
-// ignore_for_file: strict_raw_type
-
 import 'package:template/core/domain/failures/value_failure.dart';
 
 class UnexpectedValueError extends Error {
   UnexpectedValueError(this.valueFailure);
-  final ValueFailure valueFailure;
+  final ValueFailure<dynamic> valueFailure;
 
   @override
   String toString() {

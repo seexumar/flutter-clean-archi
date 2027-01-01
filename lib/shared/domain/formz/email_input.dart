@@ -18,6 +18,7 @@ class EmailInput extends FormzInput<String, EmailValidationError> {
 }
 
 extension on EmailValidationError {
+  // Kept for the forms that will use this input.
   // ignore: unused_element
   String errorMessage(AppLocalizations i10n) {
     switch (this) {
