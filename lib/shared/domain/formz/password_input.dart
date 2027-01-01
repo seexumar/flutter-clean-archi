@@ -7,8 +7,9 @@ class PasswordInput extends FormzInput<String, PasswordValidationError> {
   const PasswordInput.pure([super.value = '']) : super.pure();
   const PasswordInput.dirty([super.value = '']) : super.dirty();
 
-  static final _passwordRegex =
-      RegExp(r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$');
+  static final _passwordRegex = RegExp(
+    r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$',
+  );
 
   @override
   PasswordValidationError? validator(String value) {
@@ -19,6 +20,7 @@ class PasswordInput extends FormzInput<String, PasswordValidationError> {
 }
 
 extension on PasswordValidationError {
+  // Kept for the forms that will use this input.
   // ignore: unused_element
   String errorMessage(AppLocalizations i10n) {
     switch (this) {

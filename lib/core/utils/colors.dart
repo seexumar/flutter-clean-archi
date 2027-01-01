@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppColor {
   static const primary = Color(0xFF006BB3);
@@ -20,9 +20,6 @@ class AppColor {
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
     colors: [blue, blueDarker],
-    stops: [
-      0,
-      0.7,
-    ],
+    stops: [0, 0.7],
   );
 }

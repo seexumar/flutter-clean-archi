@@ -5,8 +5,8 @@
 // license that can be found in the LICENSE file or at
 // https://opensource.org/licenses/MIT.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:template/core/extensions/context_extensions.dart';
 import 'package:template/core/presentation/mixins/failure_message_handler.dart';
 import 'package:template/features/counter/counter.dart';
@@ -57,7 +57,7 @@ class CounterText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final count = context.select((CounterCubit cubit) => cubit.state);
+    final count = context.select<CounterCubit, int>((cubit) => cubit.state);
     return Text('$count', style: context.theme.textTheme.displayLarge);
   }
 }

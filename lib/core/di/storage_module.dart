@@ -6,5 +6,5 @@ abstract class StorageModule {
   @lazySingleton
   @preResolve
   Future<SharedPreferences> get sharedPreference async =>
-      SharedPreferences.getInstance();
+      await SharedPreferences.getInstance();
 }

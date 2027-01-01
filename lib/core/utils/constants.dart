@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Environment {
   const Environment._();
@@ -24,9 +24,4 @@ class DateTimeFormat {
   static DateFormat get hourMinutes => DateFormat.Hm();
 }
 
-enum MessageType {
-  info,
-  warning,
-  success,
-  danger,
-}
+enum MessageType { info, warning, success, danger }
